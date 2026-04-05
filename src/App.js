@@ -1,25 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import { Provider } from 'react-redux';
+import { store } from './store/store';
+import { AddTask } from './components/AddTask';
+import { ListTask } from './components/ListTask';
+import { CheckSquare } from 'lucide-react';
 
-function App() {
+function TodoApp() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-6">
+      <div className="max-w-2xl mx-auto">
+        <div className="bg-white rounded-xl shadow-lg p-8">
+          <div className="flex items-center gap-3 mb-6">
+            <CheckSquare className="size-8 text-indigo-600" />
+            <h1 className="text-3xl text-indigo-900">Todo Application</h1>
+          </div>
+          
+          <div className="mb-6">
+            <AddTask />
+          </div>
+
+          <ListTask />
+        </div>
+      </div>
     </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <Provider store={store}>
+      <TodoApp />
+    </Provider>
+  );
+}
